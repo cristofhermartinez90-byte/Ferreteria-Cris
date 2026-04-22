@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ferretería Cris</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --naranja: #E8520A;
+      --naranja-dark: #c04008;
+      --negro: #0f0f0f;
+      --gris-oscuro: #1a1a1a;
+      --gris-medio: #2d2d2d;
+      --gris-claro: #b0b0b0;
+      --blanco: #f5f5f0;
+      --acento: #F5A623;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--negro);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(10,10,10,0.96);
+      border-bottom: 2px solid var(--naranja);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--naranja);
+      letter-spacing: 3px;
+      cursor: pointer;
+    }
+    .nav-logo span { color: var(--acento); }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-links button {
+      background: transparent;
+      border: none;
+      color: var(--gris-claro);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .nav-links button:hover,
+    .nav-links button.active {
+      color: var(--blanco);
+      background: var(--naranja);
+    }
+
+    .nav-cta {
+      background: var(--naranja) !important;
+      color: var(--blanco) !important;
+      border-radius: 4px !important;
+    }
+    .nav-cta:hover { background: var(--naranja-dark) !important; }
+
+    /* ===== SECCIONES ===== */
+    section {
+      display: none;
+      min-height: 100vh;
+      padding-top: 64px;
+      animation: fadeIn 0.4s ease;
+    }
+    section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--negro);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(232,82,10,0.18) 0%, transparent 60%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(255,255,255,0.015) 40px,
+          rgba(255,255,255,0.015) 41px
+        );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 80px 80px;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--naranja);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 7rem);
+      line-height: 0.95;
+      color: var(--blanco);
+      margin-bottom: 8px;
+    }
+
+    .hero-title .highlight {
+      color: var(--naranja);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--gris-claro);
+      margin: 24px 0 40px;
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--naranja);
+      color: #fff;
+      border: none;
+      padding: 16px 36px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--naranja-dark); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--blanco);
+      border: 2px solid var(--blanco);
+      padding: 14px 34px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.25s;
+    }
+    .btn-secondary:hover { border-color: var(--naranja); color: var(--naranja); }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 60px;
+      right: 80px;
+      display: flex;
+      gap: 48px;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--naranja);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gris-claro);
+      margin-top: 4px;
+    }
+
+    /* ===== PRODUCTOS ===== */
+    .section-inner {
+      padding: 80px 60px;
+    }
+
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--blanco);
+      line-height: 1;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--gris-claro);
+      margin-top: 16px;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* Filtros */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      background: var(--gris-medio);
+      border: 1px solid #3a3a3a;
+      color: var(--gris-claro);
+      padding: 8px 20px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--naranja);
+      border-color: var(--naranja);
+      color: #fff;
+    }
+
+    /* Grid productos */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--gris-oscuro);
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--naranja);
+    }
+
+    .product-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1f1f1f 0%, #252525 100%);
+      font-size: 4rem;
+    }
+
+    .product-info { padding: 20px; }
+
+    .product-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--blanco);
+      margin-bottom: 6px;
+    }
+
+    .product-desc-short {
+      font-size: 0.85rem;
+      color: var(--gris-claro);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--acento);
+    }
+
+    .btn-add {
+      background: var(--naranja);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-add:hover { background: var(--naranja-dark); }
+
+    /* ===== SERVICIOS ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+      margin-top: 16px;
+    }
+
+    .service-card {
+      background: var(--gris-oscuro);
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .service-card:hover { border-color: var(--naranja); transform: translateY(-4px); }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--naranja);
+    }
+
+    .service-icon { font-size: 2.5rem; margin-bottom: 20px; }
+
+    .service-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--blanco);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .service-text {
+      font-size: 0.95rem;
+      color: var(--gris-claro);
+      line-height: 1.7;
+    }
+
+    /* ===== NOSOTROS ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-stats { position: static; margin-top: 60px; justify-content: center; }
+      .hero-content { padding: 60px 30px; }
+      .section-inner { padding: 60px 24px; }
+      .nav-logo { font-size: 1.5rem; }
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-box {
+      background: var(--gris-oscuro);
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .about-icon-big { font-size: 6rem; margin-bottom: 20px; }
+
+    .about-tagline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--naranja);
+      letter-spacing: 2px;
+    }
+
+    .values-list {
+      list-style: none;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .values-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--gris-oscuro);
+      border-radius: 6px;
+      border-left: 3px solid var(--naranja);
+    }
+
+    .val-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+
+    .val-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blanco);
+      margin-bottom: 4px;
+    }
+
+    .val-text { font-size: 0.9rem; color: var(--gris-claro); line-height: 1.5; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .team-card {
+      background: var(--gris-oscuro);
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+    .team-card:hover { border-color: var(--naranja); }
+
+    .team-avatar {
+      width: 80px; height: 80px;
+      background: var(--naranja);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 16px;
+    }
+
+    .team-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .team-role { font-size: 0.8rem; color: var(--naranja); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ===== CONTACTO ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: var(--gris-oscuro);
+      border-radius: 6px;
+      border: 1px solid #2a2a2a;
+    }
+
+    .contact-item-icon {
+      width: 48px; height: 48px;
+      background: var(--naranja);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 4px;
+    }
+
+    .contact-item-val {
+      font-size: 0.95rem;
+      color: var(--blanco);
+    }
+
+    .form-card {
+      background: var(--gris-oscuro);
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 40px;
+    }
+
+    .form-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--blanco);
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gris-claro);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: #111;
+      border: 1px solid #333;
+      color: var(--blanco);
+      padding: 12px 16px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      border-radius: 4px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--naranja);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-group select option { background: #222; }
+
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--naranja);
+      color: #fff;
+      padding: 16px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #050505;
+      border-top: 1px solid #1f1f1f;
+      padding: 40px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--naranja);
+      letter-spacing: 2px;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #555;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .footer-links button:hover { color: var(--naranja); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="nav-logo" onclick="navTo('inicio')">CRIS<span>.</span></div>
+    <div class="nav-links">
+      <button id="nav-inicio"   onclick="navTo('inicio')"    class="active">Inicio</button>
+      <button id="nav-productos" onclick="navTo('productos')">Productos</button>
+      <button id="nav-servicios" onclick="navTo('servicios')">Servicios</button>
+      <button id="nav-nosotros"  onclick="navTo('nosotros')">Nosotros</button>
+      <button id="nav-contacto"  onclick="navTo('contacto')" class="nav-cta">Contacto</button>
+    </div>
+  </nav>
+
+  <!-- ===== INICIO ===== -->
+  <section id="inicio" class="active">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge">⚙️ Ferretería Profesional</div>
+        <h1 class="hero-title">
+          TODO LO QUE
+          <span class="highlight">CONSTRUYES</span>
+          EMPIEZA AQUÍ
+        </h1>
+        <p class="hero-sub">
+          En Ferretería Cris encontrás las mejores herramientas, materiales y
+          soluciones para tus proyectos. Calidad garantizada, atención personalizada.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="navTo('productos')">Ver Productos</button>
+          <button class="btn-secondary" onclick="navTo('servicios')">Nuestros Servicios</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">+500</div>
+          <div class="stat-label">Productos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Años de exp.</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2K+</div>
+          <div class="stat-label">Clientes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTOS ===== -->
+  <section id="productos">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">Catálogo</div>
+        <h2 class="section-title">Nuestros Productos</h2>
+        <p class="section-desc">Encontrá todo lo que necesitás para tu obra, reparación o proyecto en casa.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProducts(this,'todos')">Todos</button>
+        <button class="filter-btn" onclick="filterProducts(this,'herramientas')">Herramientas</button>
+        <button class="filter-btn" onclick="filterProducts(this,'electricidad')">Electricidad</button>
+        <button class="filter-btn" onclick="filterProducts(this,'plomeria')">Plomería</button>
+        <button class="filter-btn" onclick="filterProducts(this,'fijacion')">Fijación</button>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICIOS ===== -->
+  <section id="servicios">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">Lo que ofrecemos</div>
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <p class="section-desc">Más allá de vender productos, te acompañamos en cada etapa de tu proyecto.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🔧</div>
+          <div class="service-name">Asesoría Técnica</div>
+          <p class="service-text">Nuestro equipo especializado te orienta sobre los materiales y herramientas ideales para tu proyecto, sin importar el tamaño.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚚</div>
+          <div class="service-name">Entrega a Domicilio</div>
+          <p class="service-text">Llevamos tus compras hasta la puerta de tu casa u obra. Servicio disponible en toda la ciudad con rapidez y seguridad.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📦</div>
+          <div class="service-name">Venta por Mayor</div>
+          <p class="service-text">Precios especiales para contratistas, empresas constructoras y negocios. Pedidos grandes con descuentos atractivos.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛠️</div>
+          <div class="service-name">Renta de Herramientas</div>
+          <p class="service-text">¿Necesitás una herramienta solo por un día? Te la rentamos a precio justo para que no gastes de más en herramientas que usás poco.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📋</div>
+          <div class="service-name">Cotizaciones</div>
+          <p class="service-text">Elaboramos cotizaciones detalladas para tu obra o remodelación. Envianos los planos y te respondemos en menos de 24 horas.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔄</div>
+          <div class="service-name">Garantía y Cambios</div>
+          <p class="service-text">Todos nuestros productos tienen garantía. Si algo no funciona como esperabas, lo cambiamos sin complicaciones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOSOTROS ===== -->
+  <section id="nosotros">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">Quiénes somos</div>
+        <h2 class="section-title">La Historia de Cris</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p style="font-size:1.05rem;color:var(--gris-claro);line-height:1.8;margin-bottom:20px;">
+            Ferretería Cris nació hace más de 15 años con una misión clara: llevar herramientas y materiales de calidad a cada hondureño que quiere construir, arreglar y mejorar su hogar.
+          </p>
+          <p style="font-size:1.05rem;color:var(--gris-claro);line-height:1.8;margin-bottom:32px;">
+            Desde una pequeña tienda familiar hasta convertirnos en un referente del sector, siempre hemos mantenido el mismo compromiso: trato honesto, precios justos y productos que duran.
+          </p>
+          <ul class="values-list">
+            <li>
+              <span class="val-icon">💪</span>
+              <div>
+                <div class="val-title">Calidad Garantizada</div>
+                <div class="val-text">Solo trabajamos con marcas y proveedores que pasan nuestros estándares de calidad.</div>
+              </div>
+            </li>
+            <li>
+              <span class="val-icon">🤝</span>
+              <div>
+                <div class="val-title">Atención Personalizada</div>
+                <div class="val-text">Cada cliente es único. Te escuchamos y te ayudamos a encontrar la mejor solución.</div>
+              </div>
+            </li>
+            <li>
+              <span class="val-icon">💡</span>
+              <div>
+                <div class="val-title">Innovación Constante</div>
+                <div class="val-text">Actualizamos nuestro catálogo con las últimas tecnologías y herramientas del mercado.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="about-visual">
+          <div class="about-box">
+            <div class="about-icon-big">🏗️</div>
+            <div class="about-tagline">CONSTRUYENDO HONDURAS</div>
+            <p style="color:var(--gris-claro);font-size:0.9rem;margin-top:12px;line-height:1.6;">Con orgullo, compromiso y las mejores herramientas del mercado.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-bottom:32px;">
+        <div class="section-label">El equipo</div>
+        <h2 class="section-title">Nuestro Personal</h2>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👨‍💼</div>
+          <div class="team-name">Carlos Mejía</div>
+          <div class="team-role">Gerente General</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍🔧</div>
+          <div class="team-name">Ana Portillo</div>
+          <div class="team-role">Asesora Técnica</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨‍🔧</div>
+          <div class="team-name">José Herrera</div>
+          <div class="team-role">Ventas y Bodega</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍💻</div>
+          <div class="team-name">María López</div>
+          <div class="team-role">Atención al Cliente</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section id="contacto">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">Hablemos</div>
+        <h2 class="section-title">Contáctanos</h2>
+        <p class="section-desc">¿Tenés preguntas, necesitás una cotización o querés hacer un pedido? Escríbenos.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <ul class="contact-info-list">
+            <li class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div>
+                <div class="contact-item-label">Dirección</div>
+                <div class="contact-item-val">Col. Kennedy, Tegucigalpa, Honduras</div>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div>
+                <div class="contact-item-label">Teléfono</div>
+                <div class="contact-item-val">+504 2234-5678</div>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div>
+                <div class="contact-item-label">Correo</div>
+                <div class="contact-item-val">info@ferreteriacris.hn</div>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="contact-item-icon">🕐</div>
+              <div>
+                <div class="contact-item-label">Horario</div>
+                <div class="contact-item-val">Lun–Vie: 7am–6pm | Sáb: 7am–4pm</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <div class="form-title">Envíanos un Mensaje</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" id="fname" placeholder="Tu nombre"/>
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" id="fphone" placeholder="+504 0000-0000"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input type="email" id="femail" placeholder="tu@correo.com"/>
+          </div>
+          <div class="form-group">
+            <label>Asunto</label>
+            <select id="fsubject">
+              <option value="">Seleccioná un asunto...</option>
+              <option>Cotización de productos</option>
+              <option>Renta de herramientas</option>
+              <option>Venta al por mayor</option>
+              <option>Consulta técnica</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea id="fmessage" placeholder="Describe tu consulta o pedido..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%" onclick="sendForm()">Enviar Mensaje →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">CRIS FERRETERÍA</div>
+    <div class="footer-copy">© 2025 Ferretería Cris. Todos los derechos reservados.</div>
+    <div class="footer-links">
+      <button onclick="navTo('inicio')">Inicio</button>
+      <button onclick="navTo('productos')">Productos</button>
+      <button onclick="navTo('servicios')">Servicios</button>
+      <button onclick="navTo('contacto')">Contacto</button>
+    </div>
+  </footer>
+
+  <div id="toast">✅ ¡Mensaje enviado con éxito!</div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ---------- Datos de productos ----------
+    const productos = [
+      { id:1, nombre:"Taladro Percutor 13mm", cat:"herramientas", precio:"L. 1,850", icon:"🔩", desc:"Potente taladro con función percutora, ideal para concreto y madera." },
+      { id:2, nombre:"Sierra Circular 7¼\"",  cat:"herramientas", precio:"L. 2,400", icon:"🪚", desc:"Cortes precisos en madera y tableros. Motor de 1400W." },
+      { id:3, nombre:"Nivel Láser 3 Líneas",  cat:"herramientas", precio:"L. 980",   icon:"📐", desc:"Proyección horizontal y vertical para alineación perfecta." },
+      { id:4, nombre:"Martillo Carpintero",    cat:"herramientas", precio:"L. 220",   icon:"🔨", desc:"Mango antideslizante y cabeza de acero endurecido." },
+      { id:5, nombre:"Cable Thhn 12 AWG (100m)",cat:"electricidad",precio:"L. 1,100",icon:"⚡", desc:"Cable de cobre para instalaciones eléctricas residenciales." },
+      { id:6, nombre:"Tomacorrientes Doble",   cat:"electricidad", precio:"L. 85",    icon:"🔌", desc:"Para instalación empotrada, 15A/125V. Certificado NEC." },
+      { id:7, nombre:"Breaker 30A",            cat:"electricidad", precio:"L. 260",   icon:"🔋", desc:"Interruptor termomagnético para protección de circuitos." },
+      { id:8, nombre:"Cinta Aislante x5",      cat:"electricidad", precio:"L. 95",    icon:"🎁", desc:"Pack de 5 cintas aislantes de alta resistencia." },
+      { id:9, nombre:"Tubo PVC 1\" (6m)",      cat:"plomeria",     precio:"L. 145",   icon:"🚿", desc:"Tubo rígido para instalaciones de agua fría y caliente." },
+      { id:10,nombre:"Llave de Paso 1/2\"",    cat:"plomeria",     precio:"L. 130",   icon:"🔧", desc:"Válvula de bola para corte de agua, bronce niquelado." },
+      { id:11,nombre:"Pegamento PVC 250ml",    cat:"plomeria",     precio:"L. 75",    icon:"🧴", desc:"Adhesivo de secado rápido para uniones de tubería." },
+      { id:12,nombre:"Taco Fisher 6mm x100",   cat:"fijacion",     precio:"L. 65",    icon:"🪛", desc:"Taco de expansión para fijación en pared sólida." },
+      { id:13,nombre:"Tornillo 3.5×40 x100",   cat:"fijacion",     precio:"L. 80",    icon:"⚙️", desc:"Tornillo punta fina galvanizado, ideal para drywall." },
+      { id:14,nombre:"Anclaje Químico 300ml",  cat:"fijacion",     precio:"L. 420",   icon:"💉", desc:"Para fijaciones estructurales en hormigón de alta resistencia." },
+    ];
+
+    // ---------- Renderizar productos ----------
+    function renderProducts(filtro) {
+      const grid = document.getElementById('products-grid');
+      const lista = filtro === 'todos' ? productos : productos.filter(p => p.cat === filtro);
+      grid.innerHTML = lista.map(p => `
+        <div class="product-card">
+          <div class="product-img">${p.icon}</div>
+          <div class="product-info">
+            <div class="product-cat">${p.cat}</div>
+            <div class="product-name">${p.nombre}</div>
+            <div class="product-desc-short">${p.desc}</div>
+            <div class="product-footer">
+              <div class="product-price">${p.precio}</div>
+              <button class="btn-add" onclick="addToCart('${p.nombre}')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderProducts('todos');
+
+    // ---------- Filtrar ----------
+    function filterProducts(btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    }
+
+    // ---------- Navegación ----------
+    function navTo(id) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+
+      const target = document.getElementById(id);
+      const navBtn = document.getElementById('nav-' + id);
+
+      if (target) target.classList.add('active');
+      if (navBtn) navBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- Carrito ----------
+    function addToCart(nombre) {
+      showToast(`🛒 "${nombre}" agregado`);
+    }
+
+    // ---------- Formulario ----------
+    function sendForm() {
+      const nombre = document.getElementById('fname').value.trim();
+      const email  = document.getElementById('femail').value.trim();
+      const msg    = document.getElementById('fmessage').value.trim();
+
+      if (!nombre || !email || !msg) {
+        showToast('⚠️ Completá los campos obligatorios', '#c04008');
+        return;
+      }
+
+      document.getElementById('fname').value    = '';
+      document.getElementById('fphone').value   = '';
+      document.getElementById('femail').value   = '';
+      document.getElementById('fsubject').value = '';
+      document.getElementById('fmessage').value = '';
+
+      showToast('✅ ¡Mensaje enviado con éxito!');
+    }
+
+    // ---------- Toast ----------
+    function showToast(msg, bg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.background = bg || 'var(--naranja)';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+  </script>
+</body>
+</html>
